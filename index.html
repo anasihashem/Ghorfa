@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find furnished rooms and apartments near your university with Ghorfa.">
+    <title>Ghorfa | Student accommodation near your university</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/home.css">
+    <script src="main.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <img src="imgs/logo.svg" alt="Ghorfa home" width="120" height="40">
+            </a>
+
+            <button type="button" class="menu-btn" aria-label="Open navigation" aria-expanded="false"
+                aria-controls="header-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="header-menu" id="header-menu">
+                <nav aria-label="Main">
+                    <ul>
+                        <li><a href="pages/search.html">Search rooms</a></li>
+                        <li><a href="#how-it-works">How it works</a></li>
+                        <li><a href="pages/about.html">About &amp; contact</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <button type="button" class="lang-btn" aria-label="Switch language">
+                        <span class="active-lang">EN</span>
+                        <span lang="ar">عربي</span>
+                    </button>
+                    <a href="pages/login.html" class="btn">Log in</a>
+                    <a href="pages/login.html#register" class="btn btn-primary">List your room</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="container hero-inner">
+                <div class="hero-content">
+                    <span class="eyebrow">E-JUST · New Borg El Arab</span>
+                    <h1>Your room, minutes from campus.</h1>
+                    <p class="hero-lead">
+                        Find furnished rooms and apartments near your university. See the price, the real furniture
+                        condition and the exact map location, then chat with the owner directly.
+                    </p>
+
+                    <form class="search-bar" action="pages/search.html" method="get">
+                        <div class="search-field">
+                            <label for="university">University</label>
+                            <select id="university" name="university">
+                                <option value="e-just">E-JUST</option>
+                                <option value="anu">Alexandria National University</option>
+                                <option value="pharos">Pharos University</option>
+                            </select>
+                        </div>
+                        <div class="search-field">
+                            <label for="max-price">Max price</label>
+                            <input type="number" id="max-price" name="max-price" min="0" step="100" inputmode="numeric" placeholder="3,500 EGP">
+                        </div>
+                        <div class="search-field">
+                            <label for="type">Type</label>
+                            <select id="type" name="type">
+                                <option value="room">Room</option>
+                                <option value="apartment">Apartment</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Search</button>
+                    </form>
+
+                    <ul class="trust">
+                        <li>Admin-reviewed listings</li>
+                        <li>Exact map location</li>
+                        <li>Chat or call the owner</li>
+                    </ul>
+                </div>
+
+                <div class="hero-art">
+                    <img src="imgs/illustration.svg" alt="" width="460" height="580">
+                </div>
+            </div>
+        </section>
+
+        <section class="featured" aria-labelledby="featured-title">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <h2 id="featured-title">Featured rooms near E-JUST</h2>
+                        <p>Verified by our admins. Updated daily.</p>
+                    </div>
+                    <a href="pages/search.html" class="text-link">See all rooms →</a>
+                </div>
+
+                <div class="rooms-grid">
+
+                    <article class="room-card">
+                        <div class="room-card-image">
+                            <img src="imgs/room.png" alt="Single room with a bed and a desk" width="400" height="200"
+                                loading="lazy">
+                            <span class="room-tag">GH-0204</span>
+                        </div>
+                        <div class="room-card-body">
+                            <div class="room-card-head">
+                                <h3>Sunny single room, Hay 4</h3>
+                                <span class="badge">Available</span>
+                            </div>
+                            <p class="room-card-meta">850 m to E-JUST · 11 min walk</p>
+                            <ul class="chips">
+                                <li class="chip">Furnished</li>
+                                <li class="chip">A/C</li>
+                                <li class="chip">Wi-Fi</li>
+                            </ul>
+                            <div class="room-card-footer">
+                                <p class="price">2,800 EGP <small>/ month</small></p>
+                                <a href="pages/room.html" class="room-card-link">View room →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="room-card">
+                        <div class="room-card-image">
+                            <img src="imgs/room.png" alt="Two-bedroom apartment living area" width="400" height="200"
+                                loading="lazy">
+                            <span class="room-tag room-tag-talking" title="Someone contacted the owner">GH-0007</span>
+                        </div>
+                        <div class="room-card-body">
+                            <div class="room-card-head">
+                                <h3>2-bed apartment, Hay 7</h3>
+                                <span class="badge badge-talking">In talks</span>
+                            </div>
+                            <p class="room-card-meta">1.4 km to E-JUST · 5 min by bus</p>
+                            <ul class="chips">
+                                <li class="chip">Furnished</li>
+                                <li class="chip">2 beds</li>
+                                <li class="chip">Balcony</li>
+                            </ul>
+                            <div class="room-card-footer">
+                                <p class="price">5,200 EGP <small>/ month</small></p>
+                                <a href="pages/room.html" class="room-card-link">View room →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="room-card">
+                        <div class="room-card-image">
+                            <img src="imgs/room.png" alt="Shared room with two beds" width="400" height="200"
+                                loading="lazy">
+                            <span class="room-tag room-tag-unavailable" title="Not available">GH-0031</span>
+                        </div>
+                        <div class="room-card-body">
+                            <div class="room-card-head">
+                                <h3>Shared room, Hay 3</h3>
+                                <span class="badge badge-rented">Unavailable</span>
+                            </div>
+                            <p class="room-card-meta">600 m to E-JUST · 8 min walk</p>
+                            <ul class="chips">
+                                <li class="chip">Basic</li>
+                                <li class="chip">Wi-Fi</li>
+                                <li class="chip">Female only</li>
+                            </ul>
+                            <div class="room-card-footer">
+                                <p class="price">1,400 EGP <small>/ month</small></p>
+                                <a href="pages/room.html" class="room-card-link">View room →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="how" id="how-it-works" aria-labelledby="how-title">
+            <div class="container">
+                <h2 id="how-title">From search to keys in 3 steps</h2>
+                <ol class="steps">
+                    <li class="step">
+                        <h3>Search &amp; filter</h3>
+                        <p>Pick your university, set a budget, choose a room or an apartment. See it on the map.</p>
+                    </li>
+                    <li class="step">
+                        <h3>Chat with the owner</h3>
+                        <p>Ask about furniture, bills and visiting times inside Ghorfa, or call if the owner shares a
+                            number.</p>
+                    </li>
+                    <li class="step">
+                        <h3>Visit and rent</h3>
+                        <p>Meet the owner, check the place and arrange the rent directly. No brokers, no extra fees.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container cta-inner">
+                <div>
+                    <h2>Got a room near campus?</h2>
+                    <p>List it for free. Students contact you directly, with no broker fees.</p>
+                </div>
+                <a href="pages/login.html#register" class="btn">List your room</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a href="index.html" class="footer-logo">Ghorfa</a>
+            <nav aria-label="Footer">
+                <ul>
+                    <li><a href="pages/search.html">Search rooms</a></li>
+                    <li><a href="#how-it-works">How it works</a></li>
+                    <li><a href="pages/about.html">About &amp; contact</a></li>
+                </ul>
+            </nav>
+            <p>&copy; 2026 Ghorfa · Nhash0x</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

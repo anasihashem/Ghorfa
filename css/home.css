@@ -1,0 +1,224 @@
+/* ---------- hero ---------- */
+.hero {
+    padding-block: var(--space-16) var(--space-12);
+}
+
+.hero-inner {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 460px);
+    align-items: center;
+    gap: var(--space-12);
+}
+
+.hero-content {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-6);
+}
+
+.eyebrow {
+    padding: 6px var(--space-3);
+    font-size: 12px;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background-color: var(--color-sun);
+    border: var(--border);
+    border-radius: var(--radius-sm);
+}
+
+.hero-content h1 {
+    font-size: var(--font-size-h1);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+}
+
+.hero-lead {
+    max-width: 36em;
+    font-size: 18px;
+    color: var(--color-ink-soft);
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: var(--space-3);
+    background-color: var(--color-paper);
+    border: var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+}
+
+.search-field {
+    display: grid;
+    flex: 1;
+    gap: 2px;
+    min-width: 0;
+    padding: 6px 20px;
+}
+
+.search-field + .search-field {
+    border-inline-start: var(--border-width) solid var(--color-sand-deep);
+}
+
+.search-field label {
+    font-size: 11px;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+}
+
+.search-field select,
+.search-field input {
+    width: 100%;
+    padding: 0;
+    font-weight: var(--font-weight-semibold);
+    background: transparent;
+    border: 0;
+}
+
+.search-field select {
+    appearance: none;
+    cursor: pointer;
+}
+
+.search-field input[type="number"] {
+    appearance: textfield;
+}
+
+.trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-ink-soft);
+}
+
+.trust li::before {
+    content: "✓";
+    margin-inline-end: var(--space-2);
+}
+
+.hero-art img {
+    width: 100%;
+    height: auto;
+}
+
+/* ---------- featured rooms ---------- */
+.featured {
+    padding-block: var(--space-8) var(--space-16);
+}
+
+.section-head h2 {
+    font-size: var(--font-size-h2);
+}
+
+/* ---------- how it works ---------- */
+.how {
+    padding-block: var(--space-16);
+    background-color: var(--color-sand-deep);
+    border-block: var(--border);
+}
+
+.how h2 {
+    font-size: var(--font-size-h2);
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-8);
+    margin-top: var(--space-8);
+    counter-reset: step;
+}
+
+.step {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+}
+
+.step::before {
+    counter-increment: step;
+    content: "0" counter(step);
+    font-size: 56px;
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
+    color: var(--color-clay);
+}
+
+.step h3 {
+    font-size: 22px;
+}
+
+.step p {
+    color: var(--color-ink-soft);
+}
+
+/* ---------- owner call to action ---------- */
+.cta {
+    padding-block: var(--space-12);
+    color: var(--color-paper);
+    background-color: var(--color-clay);
+}
+
+.cta-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+}
+
+.cta h2 {
+    font-size: var(--font-size-h2);
+}
+
+.cta p {
+    color: var(--color-sand-deep);
+}
+
+/* ---------- Responsive (desktop first) ---------- */
+/* tablet */
+@media (max-width: 900px) {
+    .hero {
+        padding-block: var(--space-8);
+    }
+
+    .hero-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-art {
+        display: none;
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* phone */
+@media (max-width: 700px) {
+    .search-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-2);
+    }
+
+    .search-field {
+        padding: var(--space-3) var(--space-2);
+    }
+
+    .search-field + .search-field {
+        border-inline-start: 0;
+        border-top: var(--border-width) solid var(--color-sand-deep);
+    }
+
+    .search-bar .btn {
+        width: 100%;
+    }
+}

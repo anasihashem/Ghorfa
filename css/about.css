@@ -1,0 +1,187 @@
+/* ---------- hero ---------- */
+.about-hero {
+    padding-block: var(--space-16) var(--space-12);
+}
+
+.about-hero-inner {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-6);
+}
+
+.about-hero h1 {
+    max-width: 14em;
+    font-size: clamp(2.25rem, 6vw, 3.75rem);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+}
+
+.about-lead {
+    max-width: 40em;
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--color-ink-soft);
+}
+
+/* ---------- three pillars ---------- */
+.pillars-section {
+    padding-bottom: var(--space-16);
+}
+
+.pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: var(--space-8);
+}
+
+.pillar {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding: 28px;
+    background-color: var(--color-paper);
+    border: var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+}
+
+.pillar h2 {
+    font-size: 22px;
+}
+
+.pillar p {
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+}
+
+.pillar-number {
+    justify-self: start;
+    padding: var(--space-1) 10px;
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-bold);
+    background-color: var(--color-sun);
+    border: var(--border);
+    border-radius: var(--radius-sm);
+}
+
+.pillar-number-main {
+    color: var(--color-paper);
+    background-color: var(--color-clay);
+}
+
+/* ---------- team + contact form ---------- */
+.about-bottom {
+    padding-block: var(--space-16);
+    background-color: var(--color-sand-deep);
+    border-top: var(--border);
+}
+
+.about-bottom-inner {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 560px);
+    align-items: start;
+    gap: var(--space-12);
+}
+
+.team h2,
+.contact-form h2 {
+    font-size: 28px;
+}
+
+.team-intro {
+    margin-top: var(--space-2);
+    color: var(--color-ink-soft);
+}
+
+.team-list {
+    display: grid;
+    gap: var(--space-4);
+    margin-block: var(--space-6);
+}
+
+.member {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-6);
+    background-color: var(--color-paper);
+    border: var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-btn);
+}
+
+.member-avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    font-size: 22px;
+    font-weight: var(--font-weight-bold);
+    background-color: var(--color-sun);
+    border: var(--border);
+    border-radius: 50%;
+}
+
+.member-name {
+    font-size: 18px;
+    font-weight: var(--font-weight-semibold);
+}
+
+.contact-info {
+    display: grid;
+    gap: var(--space-2);
+    color: var(--color-ink-soft);
+}
+
+.contact-info strong {
+    display: inline-block;
+    min-width: 5.5em;
+    color: var(--color-ink);
+}
+
+.contact-form {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-8);
+    background-color: var(--color-paper);
+    border: var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+}
+
+textarea.input {
+    min-height: 140px;
+    resize: vertical;
+}
+
+/* ==========================================================
+   Responsive (desktop first)
+   ========================================================== */
+
+/* tablet: team on top, form below */
+@media (max-width: 900px) {
+    .about-hero {
+        padding-block: var(--space-8);
+    }
+
+    .about-bottom {
+        padding-block: var(--space-12);
+    }
+
+    .about-bottom-inner {
+        grid-template-columns: 1fr;
+        gap: var(--space-8);
+    }
+}
+
+/* phone */
+@media (max-width: 700px) {
+    .contact-form {
+        padding: var(--space-6);
+    }
+
+    .member {
+        padding: var(--space-3) var(--space-4);
+    }
+}

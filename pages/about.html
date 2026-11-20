@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Why we built Ghorfa, who we are, and how to contact us.">
+    <title>About &amp; contact | Ghorfa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/about.css">
+    <script src="../js/main.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="../index.html" class="logo">
+                <img src="../imgs/logo.svg" alt="Ghorfa home" width="120" height="40">
+            </a>
+
+            <button type="button" class="menu-btn" aria-label="Open navigation" aria-expanded="false"
+                aria-controls="header-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="header-menu" id="header-menu">
+                <nav aria-label="Main">
+                    <ul>
+                        <li><a href="search.html">Search rooms</a></li>
+                        <li><a href="../index.html#how-it-works">How it works</a></li>
+                        <li><a href="about.html" aria-current="page">About &amp; contact</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <button type="button" class="lang-btn" aria-label="Switch language">
+                        <span class="active-lang">EN</span>
+                        <span lang="ar">عربي</span>
+                    </button>
+                    <a href="login.html" class="btn">Log in</a>
+                    <a href="login.html#register" class="btn btn-primary">List your room</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="about-hero">
+            <div class="container about-hero-inner">
+                <span class="eyebrow">About Ghorfa</span>
+                <h1>Built by students, for students.</h1>
+                <p class="about-lead">
+                    Ghorfa is a web app that helps students find a room or an apartment near their university.
+                    We start in New Borg El Arab, Alexandria, and grow to other universities in Egypt.
+                </p>
+            </div>
+        </section>
+
+        <section class="pillars-section" aria-label="Why Ghorfa">
+            <div class="container pillars">
+                <article class="pillar">
+                    <span class="pillar-number">01</span>
+                    <h2>The problem</h2>
+                    <p>
+                        Ads are scattered across Facebook groups and general sites. Many are old or fake,
+                        and brokers charge both sides large fees.
+                    </p>
+                </article>
+                <article class="pillar">
+                    <span class="pillar-number pillar-number-main">02</span>
+                    <h2>Our answer</h2>
+                    <p>
+                        One place to search by university. Every listing shows the price, the furniture
+                        condition, photos and the exact map location.
+                    </p>
+                </article>
+                <article class="pillar">
+                    <span class="pillar-number">03</span>
+                    <h2>Safer renting</h2>
+                    <p>
+                        Owners register, and an admin reviews every new listing.
+                        Students and owners talk directly.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="about-bottom">
+            <div class="container about-bottom-inner">
+
+                <div class="team">
+                    <h2>The team</h2>
+                    <p class="team-intro">Two students who got tired of searching Facebook groups.</p>
+
+                    <ul class="team-list">
+                        <li class="member">
+                            <span class="member-avatar" aria-hidden="true">A</span>
+                            <p class="member-name">Anas I.Hashem</p>
+                        </li>
+                    </ul>
+
+                    <ul class="contact-info">
+                        <li><strong>Location</strong> New Borg El Arab, Alexandria, Egypt</li>
+                        <li><strong>Email</strong> <a href="mailto:hello@ghorfa.example"
+                                class="text-link">hello@ghorfa.example</a></li>
+                    </ul>
+                </div>
+
+                <form class="contact-form" action="#" method="post">
+                    <h2>Contact us</h2>
+
+                    <div class="field">
+                        <label for="c-name">Your name</label>
+                        <input class="input" type="text" id="c-name" name="name" autocomplete="name"
+                            placeholder="Full name" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="c-email">Email</label>
+                        <input class="input" type="email" id="c-email" name="email" autocomplete="email"
+                            placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="c-message">Message</label>
+                        <textarea class="input" id="c-message" name="message" rows="5"
+                            placeholder="Tell us how we can help…" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Send message</button>
+                </form>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a href="../index.html" class="footer-logo">Ghorfa</a>
+            <nav aria-label="Footer">
+                <ul>
+                    <li><a href="search.html">Search rooms</a></li>
+                    <li><a href="../index.html#how-it-works">How it works</a></li>
+                    <li><a href="about.html">About &amp; contact</a></li>
+                </ul>
+            </nav>
+            <p>&copy; 2026 Ghorfa · Nhash0X. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

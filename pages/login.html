@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Log in to Ghorfa or create a student or owner account.">
+    <title>Log in or register | Ghorfa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/login.css">
+    <script src="../js/main.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="../index.html" class="logo">
+                <img src="../imgs/logo.svg" alt="Ghorfa home" width="120" height="40">
+            </a>
+
+            <button type="button" class="menu-btn" aria-label="Open navigation" aria-expanded="false"
+                aria-controls="header-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="header-menu" id="header-menu">
+                <nav aria-label="Main">
+                    <ul>
+                        <li><a href="pages/search.html">Search rooms</a></li>
+                        <li><a href="../index.html#how-it-works">How it works</a></li>
+                        <li><a href="pages/about.html">About &amp; contact</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <button type="button" class="lang-btn" aria-label="Switch language">
+                        <span class="active-lang">EN</span>
+                        <span lang="ar">عربي</span>
+                    </button>
+                    <a href="pages/login.html" class="btn">Log in</a>
+                    <a href="pages/login.html#register" class="btn btn-primary">List your room</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container auth">
+
+        <section class="auth-pitch">
+            <div class="auth-pitch-text">
+                <span class="eyebrow">Welcome to Ghorfa</span>
+                <h1>Find your room. Or fill yours.</h1>
+                <p>Students find verified rooms near campus. Owners reach students directly, with no broker in the
+                    middle.</p>
+            </div>
+
+            <div class="door" aria-hidden="true">
+                <span class="door-plate">GH-0204</span>
+                <span class="door-knob"></span>
+            </div>
+
+            <ul class="auth-benefits">
+                <li>Free for students and owners</li>
+                <li>Every listing reviewed by an admin</li>
+                <li>Chat inside the site, no phone needed</li>
+            </ul>
+        </section>
+
+        <section class="auth-card" aria-label="Account">
+
+            <div class="tabs">
+                <a href="#login">Log in</a>
+                <a href="#register">Register</a>
+            </div>
+
+            <form class="auth-panel" id="login" action="#" method="post">
+                <h2>Welcome back</h2>
+
+                <div class="field">
+                    <label for="login-email">Email</label>
+                    <input class="input" type="email" id="login-email" name="email" autocomplete="email"
+                        placeholder="you@example.com" required>
+                </div>
+
+                <div class="field">
+                    <label for="login-password">Password</label>
+                    <input class="input" type="password" id="login-password" name="password"
+                        autocomplete="current-password" placeholder="Your password" required>
+                </div>
+
+                <a href="#" class="text-link auth-forgot">Forgot your password?</a>
+
+                <button type="submit" class="btn btn-primary btn-block">Log in</button>
+
+                <p class="auth-switch">New to Ghorfa? <a href="#register" class="text-link">Create an account</a></p>
+            </form>
+
+            <form class="auth-panel" id="register" action="#" method="post">
+                <h2>Create your account</h2>
+
+                <fieldset class="field role-toggle">
+                    <legend>I am a…</legend>
+                    <label>
+                        <input type="radio" name="role" value="student" checked>
+                        <span>Student</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="role" value="owner">
+                        <span>Owner</span>
+                    </label>
+                </fieldset>
+
+                <div class="field">
+                    <label for="reg-name">Full name</label>
+                    <input class="input" type="text" id="reg-name" name="name" autocomplete="name"
+                        placeholder="e.g. Anas Ibrahim" required>
+                </div>
+
+                <div class="field">
+                    <label for="reg-email">Email</label>
+                    <input class="input" type="email" id="reg-email" name="email" autocomplete="email"
+                        placeholder="you@example.com" required>
+                </div>
+
+                <div class="field">
+                    <label for="reg-password">Password</label>
+                    <input class="input" type="password" id="reg-password" name="password" autocomplete="new-password"
+                        minlength="8" placeholder="At least 8 characters" required>
+                </div>
+
+                <div class="field">
+                    <label for="reg-phone">Phone (optional)</label>
+                    <input class="input" type="tel" id="reg-phone" name="phone" autocomplete="tel"
+                        placeholder="01X XXXX XXXX">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Create account</button>
+
+                <p class="auth-switch">Already registered? <a href="#login" class="text-link">Log in</a></p>
+            </form>
+
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a href="../index.html" class="footer-logo">Ghorfa</a>
+            <nav aria-label="Footer">
+                <ul>
+                    <li><a href="search.html">Search rooms</a></li>
+                    <li><a href="../index.html#how-it-works">How it works</a></li>
+                    <li><a href="about.html">About &amp; contact</a></li>
+                </ul>
+            </nav>
+            <p>&copy; 2026 Ghorfa · Nhash0X. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

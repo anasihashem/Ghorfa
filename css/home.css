@@ -1,3 +1,7 @@
+/* ==========================================================
+   home.css — landing page (index.html) only
+   ========================================================== */
+
 /* ---------- hero ---------- */
 .hero {
     padding-block: var(--space-16) var(--space-12);
@@ -14,17 +18,6 @@
     display: grid;
     justify-items: start;
     gap: var(--space-6);
-}
-
-.eyebrow {
-    padding: 6px var(--space-3);
-    font-size: 12px;
-    font-weight: var(--font-weight-semibold);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    background-color: var(--color-sun);
-    border: var(--border);
-    border-radius: var(--radius-sm);
 }
 
 .hero-content h1 {
@@ -141,6 +134,7 @@
     gap: var(--space-3);
 }
 
+/* big number comes from a CSS counter, so the <ol> stays clean */
 .step::before {
     counter-increment: step;
     content: "0" counter(step);
@@ -181,7 +175,10 @@
     color: var(--color-sand-deep);
 }
 
-/* ---------- Responsive (desktop first) ---------- */
+/* ==========================================================
+   Responsive (desktop first)
+   ========================================================== */
+
 /* tablet */
 @media (max-width: 900px) {
     .hero {

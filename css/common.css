@@ -1,4 +1,9 @@
-/* ---------- Vars ---------- */
+/* ==========================================================
+   common.css — shared by every page
+   tokens, reset, layout helpers, header, footer, buttons,
+   badge, chip, room card
+   ========================================================== */
+
 :root {
     /* Colors */
     --color-clay: #C4490F;
@@ -44,7 +49,7 @@
     --shadow-card: 6px 6px 0 var(--color-ink);
 }
 
-/* ---------- Presets ---------- */
+/* ---------- reset ---------- */
 *,
 *::before,
 *::after {
@@ -226,13 +231,13 @@ h3 {
     border-radius: var(--radius-sm);
 }
 
+.badge-rented {
+    background-color: var(--color-brick);
+}
+
 .badge-talking {
     color: var(--color-ink);
     background-color: var(--color-sun);
-}
-
-.badge-rented {
-    background-color: var(--color-brick);
 }
 
 .chips {
@@ -257,12 +262,12 @@ h3 {
     padding: 6px var(--space-3);
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-semibold);
-    color: var(--color-ink);
     background-color: var(--color-paper);
     border: var(--border);
     border-radius: var(--radius-sm);
 }
 
+/* status dot: green = available (default) */
 .room-tag::before {
     content: "";
     width: 10px;
@@ -272,10 +277,12 @@ h3 {
     border-radius: 50%;
 }
 
+/* yellow = someone contacted the owner */
 .room-tag-talking::before {
     background-color: var(--color-sun);
 }
 
+/* red = not available */
 .room-tag-unavailable::before {
     background-color: var(--color-brick);
 }
@@ -406,6 +413,46 @@ h3 {
     text-underline-offset: 4px;
 }
 
+/* ---------- eyebrow label ---------- */
+.eyebrow {
+    padding: 6px var(--space-3);
+    font-size: 12px;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background-color: var(--color-sun);
+    border: var(--border);
+    border-radius: var(--radius-sm);
+}
+
+/* ---------- form fields ---------- */
+.field {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.field label,
+.field legend {
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-semibold);
+}
+
+.input {
+    width: 100%;
+    padding: var(--space-3) 14px;
+    background-color: var(--color-sand);
+    border: var(--border);
+    border-radius: 6px;
+}
+
+.input::placeholder {
+    color: var(--color-ink-soft);
+}
+
+.btn-block {
+    width: 100%;
+}
+
 /* ---------- footer ---------- */
 .footer {
     padding-block: var(--space-8);
@@ -442,7 +489,9 @@ h3 {
     color: var(--color-sun);
 }
 
-/* ---------- Responsive (desktop first) ---------- */
+/* ==========================================================
+   Responsive (desktop first)
+   ========================================================== */
 
 /* tablet and phone: header turns into a menu button */
 @media (max-width: 900px) {

@@ -1,0 +1,226 @@
+.auth {
+    display: grid;
+    grid-template-columns: 1fr 520px;
+    align-items: stretch;
+    gap: var(--space-12);
+    padding-block: var(--space-12) var(--space-16);
+}
+
+.auth-pitch {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-8);
+    padding: var(--space-12);
+    color: var(--color-paper);
+    background-color: var(--color-clay);
+    border: var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+}
+
+.auth-pitch-text {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+}
+
+.auth-pitch h1 {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+}
+
+.auth-pitch p {
+    max-width: 32em;
+    font-size: 18px;
+    color: var(--color-sand-deep);
+}
+
+.auth-benefits {
+    display: grid;
+    gap: var(--space-3);
+    font-weight: var(--font-weight-medium);
+}
+
+.auth-benefits li::before {
+    content: "✓";
+    margin-inline-end: 10px;
+}
+
+.door {
+    position: relative;
+    width: 160px;
+    height: 230px;
+    background-color: var(--color-sand);
+    border: 3px solid var(--color-ink);
+    border-bottom-width: 4px;
+    border-radius: 80px 80px 0 0;
+}
+
+.door-plate {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding: 6px var(--space-3);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-ink);
+    white-space: nowrap;
+    background-color: var(--color-sun);
+    border: 3px solid var(--color-ink);
+    border-radius: var(--radius-sm);
+    transform: translateX(-50%);
+}
+
+.door-knob {
+    position: absolute;
+    top: 68%;
+    inset-inline-end: var(--space-4);
+    width: 16px;
+    height: 16px;
+    background-color: var(--color-clay);
+    border: 2.5px solid var(--color-ink);
+    border-radius: 50%;
+}
+
+.auth-card {
+    display: grid;
+    align-content: start;
+    gap: var(--space-6);
+    padding: 36px;
+    background-color: var(--color-paper);
+    border: var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+}
+
+.auth-card h2 {
+    font-size: 26px;
+}
+
+.tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: var(--space-1);
+    background-color: var(--color-sand);
+    border: var(--border);
+    border-radius: var(--radius-md);
+}
+
+.tabs a {
+    padding: 10px;
+    font-weight: var(--font-weight-semibold);
+    text-align: center;
+    border-radius: 5px;
+}
+
+.tabs a[href="#login"] {
+    color: var(--color-paper);
+    background-color: var(--color-ink);
+}
+
+.auth-card:has(#register:target) .tabs a[href="#login"] {
+    color: inherit;
+    background: none;
+}
+
+.auth-card:has(#register:target) .tabs a[href="#register"] {
+    color: var(--color-paper);
+    background-color: var(--color-ink);
+}
+
+.auth-panel {
+    display: none;
+    gap: var(--space-4);
+    scroll-margin-top: 12rem;
+}
+
+#login {
+    display: grid;
+}
+
+.auth-card:has(#register:target) #login {
+    display: none;
+}
+
+#register:target {
+    display: grid;
+}
+
+.auth-forgot {
+    justify-self: start;
+    font-size: 14px;
+}
+
+.auth-switch {
+    font-size: 14px;
+    color: var(--color-ink-soft);
+}
+
+.role-toggle {
+    min-width: 0;
+    border: 0;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+}
+
+.role-toggle legend {
+    grid-column: 1 / -1;
+    margin-bottom: var(--space-2);
+    padding: 0;
+}
+
+.role-toggle label {
+    position: relative;
+}
+
+.role-toggle input {
+    position: absolute;
+    opacity: 0;
+}
+
+.role-toggle span {
+    display: block;
+    padding: var(--space-3);
+    font-weight: var(--font-weight-semibold);
+    text-align: center;
+    background-color: var(--color-paper);
+    border: var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.role-toggle input:checked + span {
+    background-color: var(--color-sun);
+}
+
+.role-toggle input:focus-visible + span {
+    outline: 3px solid var(--color-clay);
+    outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+    .auth {
+        grid-template-columns: 1fr;
+        gap: var(--space-8);
+        padding-block: var(--space-8) var(--space-12);
+    }
+
+    .auth-pitch {
+        padding: var(--space-8);
+    }
+
+    .door {
+        display: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .auth-pitch {
+        padding: var(--space-6);
+    }
+
+    .auth-card {
+        padding: var(--space-6);
+    }
+}

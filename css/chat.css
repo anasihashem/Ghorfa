@@ -1,0 +1,189 @@
+.chat-panel {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    height: 640px;
+    overflow: hidden;
+    background-color: var(--color-paper);
+    border: var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+}
+
+/* ---------- conversation list ---------- */
+.conversations {
+    overflow-y: auto;
+    border-inline-end: var(--border);
+}
+
+.conversation {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-4) 18px;
+    border-bottom: var(--border-width) solid var(--color-sand-deep);
+}
+
+.conversation:hover {
+    background-color: var(--color-sand);
+}
+
+.conversation-active {
+    background-color: var(--color-sand-deep);
+}
+
+.conversation-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+}
+
+.conversation-name {
+    font-weight: var(--font-weight-semibold);
+}
+
+.conversation-time {
+    font-size: 12px;
+    color: var(--color-ink-soft);
+}
+
+.conversation-room {
+    font-size: 12px;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-clay);
+}
+
+.conversation-last {
+    overflow: hidden;
+    font-size: var(--font-size-small);
+    color: var(--color-ink-soft);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.conversation-unread .conversation-last {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-ink);
+}
+
+.conversation-count {
+    display: grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding-inline: 6px;
+    font-size: 11px;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-paper);
+    background-color: var(--color-clay);
+    border-radius: 10px;
+}
+
+/* ---------- thread ---------- */
+.thread {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 0;
+}
+
+.thread-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 18px;
+    border-bottom: var(--border);
+}
+
+.thread-header .avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+}
+
+.thread-who {
+    flex: 1;
+    min-width: 0;
+}
+
+.thread-name {
+    font-weight: var(--font-weight-semibold);
+}
+
+.thread-room {
+    overflow: hidden;
+    font-size: 12px;
+    color: var(--color-ink-soft);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.thread-header .text-link {
+    font-size: 14px;
+}
+
+.messages {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: var(--space-6);
+    overflow-y: auto;
+}
+
+/* pushes the messages to the bottom when there are few of them */
+.messages > :first-child {
+    margin-top: auto;
+}
+
+.messages-day {
+    align-self: center;
+    font-size: 12px;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-ink-soft);
+}
+
+.message {
+    max-width: 75%;
+    padding: 10px var(--space-4);
+    border: var(--border);
+    border-radius: var(--radius-md);
+}
+
+.message-me {
+    align-self: flex-end;
+    color: var(--color-paper);
+    background-color: var(--color-clay);
+}
+
+.message-them {
+    align-self: flex-start;
+    background-color: var(--color-sand);
+}
+
+.composer {
+    display: flex;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-top: var(--border);
+}
+
+/* ==========================================================
+   Responsive (desktop first)
+   ========================================================== */
+
+/* phone: list on top, conversation below */
+@media (max-width: 700px) {
+    .chat-panel {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 480px;
+        height: auto;
+    }
+
+    .conversations {
+        max-height: 220px;
+        border-inline-end: 0;
+        border-bottom: var(--border);
+    }
+
+    .message {
+        max-width: 85%;
+    }
+}

@@ -503,6 +503,96 @@ select.input {
     white-space: nowrap;
 }
 
+/* ---------- dashboard layout (student, owner and admin pages) ---------- */
+.dashboard {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    align-items: start;
+    gap: var(--space-8);
+    padding-block: var(--space-8) var(--space-16);
+}
+
+.dashboard-content {
+    display: grid;
+    gap: var(--space-6);
+    min-width: 0;
+}
+
+.dashboard-title h1 {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+}
+
+.dashboard-title p {
+    color: var(--color-ink-soft);
+}
+
+.sidebar {
+    display: grid;
+    gap: var(--space-2);
+    padding: 20px;
+    background-color: var(--color-paper);
+    border: var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+    padding-bottom: var(--space-4);
+    border-bottom: var(--border-width) solid var(--color-sand-deep);
+}
+
+.avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    font-weight: var(--font-weight-bold);
+    background-color: var(--color-sun);
+    border: var(--border);
+    border-radius: 50%;
+}
+
+.sidebar-name {
+    font-weight: var(--font-weight-semibold);
+}
+
+.sidebar-role {
+    font-size: 12px;
+    color: var(--color-ink-soft);
+}
+
+.sidebar-nav {
+    display: grid;
+    gap: 6px;
+}
+
+.sidebar-nav a {
+    display: block;
+    padding: 11px 14px;
+    font-weight: var(--font-weight-medium);
+    border: var(--border-width) solid transparent;
+    border-radius: 6px;
+}
+
+.sidebar-nav a:hover {
+    background-color: var(--color-sand);
+}
+
+.sidebar-nav a[aria-current="page"] {
+    font-weight: var(--font-weight-semibold);
+    background-color: var(--color-sun);
+    border-color: var(--color-ink);
+}
+
+.sidebar-nav .sidebar-logout {
+    color: var(--color-brick);
+}
+
 /* ---------- footer ---------- */
 .footer {
     padding-block: var(--space-8);
@@ -575,3 +665,24 @@ select.input {
         flex-wrap: wrap;
     }
 }
+
+/* tablet: sidebar becomes a row above the content */
+@media (max-width: 900px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+        gap: var(--space-6);
+    }
+
+    .sidebar-user {
+        margin-bottom: 0;
+        padding-bottom: var(--space-3);
+    }
+
+    .sidebar-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+    }
+}
+/* hide labels until their data arrives from the server */
+.badge:empty, .chip:empty, .room-tag:empty, .avatar:empty, .owner-avatar:empty { display: none; }

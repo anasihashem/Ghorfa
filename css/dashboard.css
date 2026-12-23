@@ -1,0 +1,7 @@
+#content h2 { margin: 2rem 0 .75rem; }
+#content h2:first-child { margin-top: 0; }
+#content > p { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-bottom: .75rem;
+  padding: 1rem; background: #fffdf7; border: 2px solid var(--color-ink); border-radius: 8px; }
+#content form { display: grid; gap: .75rem; max-width: 32rem; padding: 1.5rem; background: #fffdf7;
+  border: 2px solid var(--color-ink); border-radius: 8px; box-shadow: var(--shadow-card); }
+#content .rooms-grid button { margin-top: .75rem; }

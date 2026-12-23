@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chat with room owners inside Ghorfa.">
+    <title>Dashboard | Ghorfa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/home.css">
+    <script src="../js/main.js" defer></script>
+    <script src="../js/lang.js" defer></script>
+    <script src="../js/api.js" defer></script>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <script src="../js/dashboard.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="../index.html" class="logo">
+                <img src="../imgs/logo.svg" alt="Ghorfa home" width="120" height="40">
+            </a>
+
+            <button type="button" class="menu-btn" aria-label="Open navigation" aria-expanded="false"
+                aria-controls="header-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="header-menu" id="header-menu">
+                <nav aria-label="Main">
+                    <ul>
+                        <li><a href="search.html">Search rooms</a></li>
+                        <li><a href="../index.html#how-it-works">How it works</a></li>
+                        <li><a href="about.html">About &amp; contact</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <button type="button" class="lang-btn" aria-label="Switch language">
+                        <span class="active-lang">EN</span>
+                        <span lang="ar">عربي</span>
+                    </button>
+                    <a href="login.html" class="btn">Log in</a>
+                    <a href="login.html#register" class="btn btn-primary">List your room</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container dashboard">
+        <aside class="sidebar" aria-label="Account menu">
+            <div class="sidebar-user">
+                <span class="avatar" aria-hidden="true"></span>
+                <div><p class="sidebar-name"></p><p class="sidebar-role"></p></div>
+            </div>
+            <nav>
+                <ul class="sidebar-nav">
+                    <li><a href="dashboard.html" aria-current="page">Dashboard</a></li>
+                    <li><a href="chat.html" id="chat-link">My chats</a></li>
+                    <li><a href="#profile-title">My profile</a></li>
+                    <li><a href="login.html" class="sidebar-logout" id="logout">Log out</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <div class="dashboard-content">
+            <div class="dashboard-title"><h1 id="hello"></h1></div>
+            <div id="content"></div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a href="../index.html" class="footer-logo">Ghorfa</a>
+            <nav aria-label="Footer">
+                <ul>
+                    <li><a href="search.html">Search rooms</a></li>
+                    <li><a href="../index.html#how-it-works">How it works</a></li>
+                    <li><a href="about.html">About &amp; contact</a></li>
+                </ul>
+            </nav>
+            <p>&copy; 2026 Ghorfa · Nhash0X. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -2,7 +2,7 @@
   "name": "ghorfa",
   "private": true,
   "scripts": {
-    "start": "node server.js"
+    "start": "node app/server.js"
   },
   "engines": {
     "node": ">=22.13"

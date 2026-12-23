@@ -1,7 +1,9 @@
+// Connects the HTML pages to the backend. Each block runs only on its own page.
 const $ = (selector) => document.querySelector(selector);
 const inPages = location.pathname.includes("/pages/");
 const page = (name) => (inPages ? "" : "pages/") + name;
 
+// Send a request to the server and get JSON back.
 async function api(url, method = "GET", body) {
   const res = await fetch("/api/" + url, {
     method,
@@ -90,8 +92,8 @@ async function showRoom() {
   $(".gallery-thumbs").innerHTML = l.photos.map((p, i) =>
     `<button type="button"><img src="${safe(p)}" alt="Photo ${i + 1}" width="100" height="72"></button>`).join("");
   document.querySelectorAll(".gallery-thumbs button").forEach((b, i) => (b.onclick = () => (main.src = l.photos[i])));
-  $(".map iframe").src = "https://www.google.com/maps?output=embed&q=" + encodeURIComponent(l.address);
-  $(".map + a").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(l.address);
+  $(".map iframe").src = "https://www.google.com/maps?output=embed&q=" + encodeURIComponent(l.map_query || l.address);
+  $(".map + a").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(l.map_query || l.address);
   document.querySelectorAll(".contact-card .price, .mobile-bar .price").forEach((p) => (p.textContent = l.price + " EGP / month"));
   $(".contact-note").textContent = "Monthly rent";
   $(".owner-name").textContent = l.owner_name;

@@ -1,3 +1,5 @@
+// Arabic / English switch. English is the text written in the pages.
+// Arabic replaces each English sentence found in the list below (English=Arabic).
 const WORDS = `
 Ghorfa=غرفة
 Search rooms=ابحث عن غرفة
@@ -101,6 +103,7 @@ Call owner=اتصل بالمالك
 ♡ Save room=♡ حفظ الغرفة
 ♥ Saved=♥ تم الحفظ
 Report listing=أبلغ عن الإعلان
+Only approved listings can be rented=يمكن تأجير الإعلانات المقبولة فقط
 Chat=محادثة
 Call=اتصال
 Available=متاحة
@@ -201,16 +204,13 @@ This is not your conversation=هذه ليست محادثتك
 Password must be 8+ characters=كلمة المرور 8 أحرف على الأقل`;
 
 const arabic = localStorage.getItem("lang") === "ar";
-const dictionary = new Map(
-    WORDS.trim().split("\n").map((line) => line.split("="))
-);
+const dictionary = new Map(WORDS.trim().split("\n").map((line) => line.split("=")));
 
 // Sentences that contain numbers or names.
 const patterns = [
-  [/^\((pending|approved|rejected)(, rented)?\)(.*)$/, 
-    (all, status, rented, reason) => `(${translate(status)}${rented ? "، مؤجرة" : ""})${reason}`],
-  [/^(.*@.*) · (student|owner)$/, 
-    (all, who, role) => `${who} · ${translate(role)}`],
+  [/^\((pending|approved|rejected)(, rented)?\)(.*)$/, (all, status, rented, reason) =>
+    `(${translate(status)}${rented ? "، مؤجرة" : ""})${reason}`],
+  [/^(.*@.*) · (student|owner)$/, (all, who, role) => `${who} · ${translate(role)}`],
   [/^([\d,]+) EGP \/ month$/, "$1 جنيه / شهريًا"],
   [/^([\d,]+) EGP$/, "$1 جنيه"],
   [/^\/ month$/, "/ شهريًا"],
@@ -224,11 +224,10 @@ function translate(text) {
   const key = text.replace(/\s+/g, " ").trim();
   if (dictionary.has(key)) return dictionary.get(key);
   const found = patterns.find(([pattern]) => pattern.test(key));
-  return found 
-  ? key.replace(found[0], found[1]) 
-  : text;
+  return found ? key.replace(found[0], found[1]) : text;
 }
 
+// Translate all the text and placeholders inside an element.
 function translatePage(root) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const texts = root.nodeType === Node.TEXT_NODE ? [root] : [];
@@ -242,6 +241,7 @@ function translatePage(root) {
   root.querySelectorAll?.("[placeholder]").forEach((el) => (el.placeholder = translate(el.placeholder)));
 }
 
+// The button saves the choice and reloads the page.
 const langButton = document.querySelector(".lang-btn");
 if (langButton) {
   langButton.onclick = () => {

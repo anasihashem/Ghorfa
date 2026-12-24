@@ -12,8 +12,8 @@ Ghorfa is a web app that helps students find a room or an apartment to rent. Own
 | --- | --- |
 | Anas Ibrahim Sayed | 320250109 |
 | Mazen Mahmoud | 320250094 |
-| Malek Khamis | 320250096 |
-| Amir Tawfik | 320250112 |
+| Malek Khamis | 320250096 | Software Member
+| Amir Tawfik | 320250112 | Web&Networks Member
 
 ## Contents
 

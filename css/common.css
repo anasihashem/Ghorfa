@@ -686,3 +686,5 @@ select.input {
 }
 /* hide labels until their data arrives from the server */
 .badge:empty, .chip:empty, .room-tag:empty, .avatar:empty, .owner-avatar:empty { display: none; }
+
+.field-error { display: block; color: #b3261e; margin-top: 4px; }
